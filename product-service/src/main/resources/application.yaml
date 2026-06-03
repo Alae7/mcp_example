@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: product-service
+
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/product_eshop
+    username: username
+    password: password
+
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+
+
+
+  cloud:
+    discovery:
+      enabled: true
+
+    config:
+      enabled: false
+
+  ai:
+    mcp:
+      server:
+        protocol: streamable
+        name: mcp-eshop
+
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: ${DISCOVERY_SERVICE_URL:http://localhost:8761/eureka}
+
+server:
+  port: 8070
+
+

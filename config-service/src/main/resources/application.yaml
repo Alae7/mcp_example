@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: config-service
+
+
+  cloud:
+    discovery:
+      enabled: true
+    config:
+      server:
+        git:
+          uri: ${GIT_URL}
+          default-label: main
+          username: ${GIT_USERNAME}
+          password: ${GIT_TOKEN}
+
+server:
+  port: ${PORT}
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${DISCOVERY_SERVICE_URL}
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
